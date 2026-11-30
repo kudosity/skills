@@ -28,7 +28,7 @@ Or clone into your agent's skills directory — `~/.claude/skills/`, `.cursor/sk
 | `kudosity-rcs` | Messaging | Text, media, rich cards and carousels via agent ID; suggested replies and buttons; SMS fallback; capability check |
 | `kudosity-whatsapp` | Messaging | Templates, the 24-hour service window, opt-in, SMS fallback |
 | `kudosity-whatsapp-templates` | Messaging | Naming, positional parameters, locales, media/buttons via `custom` |
-| `kudosity-contacts-lists` | Audience | Lists, members, opt-outs, bulk CSV import |
+| `kudosity-contacts-lists` | Audience | Lists, members, opt-outs, bulk CSV import; number checks; syncing and cleaning up lists |
 | `kudosity-webhooks` | Platform | Delivery status, inbound replies, tapped RCS suggestions, link hits, opt-outs; payment and sender events |
 
 ### Planned
