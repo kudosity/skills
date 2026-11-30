@@ -3,7 +3,7 @@ name: kudosity-contacts-lists
 description: "Create contact lists and manage their members on the Kudosity platform. Use when creating a contact list, adding, updating or removing recipients, bulk-importing contacts from a CSV, reading a list's members, checking whether phone numbers are valid, opting a contact out or unsubscribing them, or preparing an audience for a bulk SMS campaign. Also use when syncing, merging, splitting, de-duplicating or cleaning up contact lists, including contacts that arrive from another system such as Shopify, Klaviyo or a CRM."
 metadata:
   author: Kudosity
-  version: 0.3.1
+  version: 0.3.2
   category: Audience
   tags: contacts, lists, audience, opt-out, unsubscribe, bulk-import, csv, compliance, sync, dedupe, list-cleaning, number-validation
   related:
@@ -38,7 +38,7 @@ V1 uses **HTTP Basic**, not the `x-api-key` header the V2 endpoints use:
 ```bash
 curl -s -X POST "https://api.transmitsms.com/add-list.json" \
   -u "${KUDOSITY_API_KEY}:${KUDOSITY_API_SECRET}" \
-  -H "User-Agent: kudosity-skills/0.3.1" \
+  -H "User-Agent: kudosity-skills/0.3.2" \
   -d "name=My Campaign List&field_1=email&field_2=postcode"
 ```
 
@@ -56,7 +56,7 @@ The response returns the list `id`. Keep it — everything below needs it.
 ```bash
 curl -s -X POST "https://api.transmitsms.com/add-to-list.json" \
   -u "${KUDOSITY_API_KEY}:${KUDOSITY_API_SECRET}" \
-  -H "User-Agent: kudosity-skills/0.3.1" \
+  -H "User-Agent: kudosity-skills/0.3.2" \
   -d "list_id=4213644&msisdn=0491570156&countrycode=AU&first_name=John&last_name=Doe&field_1=john@example.com"
 ```
 
@@ -97,12 +97,12 @@ DATA="list_id=4213644&msisdn=61491570156&first_name=John&field_1=john@example.co
 
 RESULT=$(curl -s -X POST "https://api.transmitsms.com/add-to-list.json" \
   -u "${KUDOSITY_API_KEY}:${KUDOSITY_API_SECRET}" \
-  -H "User-Agent: kudosity-skills/0.3.1" -d "$DATA")
+  -H "User-Agent: kudosity-skills/0.3.2" -d "$DATA")
 
 if echo "$RESULT" | grep -q '"code":"KEY_EXISTS"'; then
   curl -s -X POST "https://api.transmitsms.com/edit-list-member.json" \
     -u "${KUDOSITY_API_KEY}:${KUDOSITY_API_SECRET}" \
-    -H "User-Agent: kudosity-skills/0.3.1" -d "$DATA"
+    -H "User-Agent: kudosity-skills/0.3.2" -d "$DATA"
 fi
 ```
 
@@ -118,7 +118,7 @@ fi
 ```bash
 curl -s -X POST "https://api.transmitsms.com/format-number.json" \
   -u "${KUDOSITY_API_KEY}:${KUDOSITY_API_SECRET}" \
-  -H "User-Agent: kudosity-skills/0.3.1" \
+  -H "User-Agent: kudosity-skills/0.3.2" \
   -d "msisdn=0491 570 156&countrycode=AU"
 ```
 
@@ -154,7 +154,7 @@ Two limits:
 ```bash
 curl -s -X POST "https://api.transmitsms.com/get-list.json" \
   -u "${KUDOSITY_API_KEY}:${KUDOSITY_API_SECRET}" \
-  -H "User-Agent: kudosity-skills/0.3.1" \
+  -H "User-Agent: kudosity-skills/0.3.2" \
   -d "list_id=4213644&members=active&page=1&max=100"
 ```
 
@@ -196,7 +196,7 @@ Only `Mobile` is strictly required.
 ```bash
 curl -s -X POST "https://api.transmitsms.com/add-contacts-bulk.json" \
   -u "${KUDOSITY_API_KEY}:${KUDOSITY_API_SECRET}" \
-  -H "User-Agent: kudosity-skills/0.3.1" \
+  -H "User-Agent: kudosity-skills/0.3.2" \
   -d "list_id=4213644&file_url=https://example.com/contacts.csv&countrycode=AU&field_1=email"
 ```
 
@@ -245,7 +245,7 @@ curl -s -X POST "https://api.transmitsms.com/add-contacts-bulk-progress.json" \
 ```bash
 curl -s -X POST "https://api.transmitsms.com/optout-list-member.json" \
   -u "${KUDOSITY_API_KEY}:${KUDOSITY_API_SECRET}" \
-  -H "User-Agent: kudosity-skills/0.3.1" \
+  -H "User-Agent: kudosity-skills/0.3.2" \
   -d "list_id=4213644&msisdn=61491570156"
 ```
 
@@ -266,7 +266,7 @@ If you send marketing, an unsubscribe method is a legal requirement. See Kudosit
 ```bash
 curl -s -X POST "https://api.transmitsms.com/delete-from-list.json" \
   -u "${KUDOSITY_API_KEY}:${KUDOSITY_API_SECRET}" \
-  -H "User-Agent: kudosity-skills/0.3.1" \
+  -H "User-Agent: kudosity-skills/0.3.2" \
   -d "list_id=4213644&msisdn=61491570156"
 ```
 
